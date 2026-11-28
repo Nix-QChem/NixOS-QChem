@@ -537,9 +537,9 @@
   },
   {
     "attribute": "qchem.libmbd",
-    "name": "libMBD-0.15.0",
+    "name": "libMBD-0.16.0",
     "pname": "libMBD",
-    "version": "0.15.0",
+    "version": "0.16.0",
     "description": "Many-body dispersion library",
     "homepage": "https://github.com/libmbd/libmbd"
   },
