@@ -465,8 +465,8 @@
   },
   {
     "attribute": "qchem.i-pi",
-    "name": "i-pi-3.2.0",
-    "pname": "i-pi",
+    "name": "ipi-3.2.0",
+    "pname": "ipi",
     "version": "3.2.0",
     "description": "Universal force engine for ab initio and force field driven (path integral) molecular dynamics",
     "homepage": "https://ipi-code.org/"
@@ -625,9 +625,9 @@
   },
   {
     "attribute": "qchem.meep",
-    "name": "meep-1.35.1",
+    "name": "meep-1.36.0",
     "pname": "meep",
-    "version": "1.35.1",
+    "version": "1.36.0",
     "description": "Free finite-difference time-domain (FDTD) software for electromagnetic simulations",
     "homepage": "https://meep.readthedocs.io/en/latest/"
   },
