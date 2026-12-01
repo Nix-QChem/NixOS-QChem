@@ -377,9 +377,9 @@
   },
   {
     "attribute": "qchem.graci",
-    "name": "graci-20231004",
+    "name": "graci-1.2.0",
     "pname": "graci",
-    "version": "20231004",
+    "version": "1.2.0",
     "description": "General Reference Configuration Interaction package",
     "homepage": null
   },

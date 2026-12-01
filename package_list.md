@@ -47,7 +47,7 @@
 | globalarrays-5.9.2 | qchem.globalarrays-ilp64 | Global Arrays Programming Models |
 | gMultiwfn-3.4.1-0 | qchem.gmultiwfn | gfortran port of Multiwfn |
 | gpaw-25.1.0 | qchem.gpaw | Density functional theory and beyond within the projector-augmented wave method |
-| graci-20231004 | qchem.graci | General Reference Configuration Interaction package |
+| graci-1.2.0 | qchem.graci | General Reference Configuration Interaction package |
 | gromacs-2026.4 | qchem.gromacs | Molecular dynamics software package |
 | gromacs-2026.4 | qchem.gromacsDouble | Molecular dynamics software package |
 | gromacs-2026.4 | qchem.gromacsDoubleMpi | Molecular dynamics software package |
