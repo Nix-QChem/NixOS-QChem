@@ -7,19 +7,18 @@
   blas,
   lapack,
   hdf5-fortran,
-  makeWrapper,
   python3,
 }:
 
 let
-  common = {
+  common = rec {
     pname = "graci";
-    version = "20231004";
+    version = "1.2.0";
 
     src = fetchFromGitHub {
       owner = "schuurman-group";
       repo = "graci";
-      rev = "583d503f11b85a5311e968bb66456987e5d7ddd2";
+      rev = "v${version}";
       hash = "sha256-ERN29NUcLpKFMGjfZTx8eWskgS5R21oMc0/pD4Id2g4=";
     };
 
@@ -84,7 +83,7 @@ in
 python3.pkgs.buildPythonApplication (
   common
   // {
-    propagatedBuildInputs = with python3.pkgs; [
+    dependencies = with python3.pkgs; [
       pyscf
       numpy
       sympy
