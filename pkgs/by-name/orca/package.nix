@@ -16,20 +16,21 @@
 
 assert withCustomOtoolExternal -> customOtoolExternal != null;
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "orca";
-  version = "6.1.1";
+  version = "7.0.0";
 
-  src =
-    if enableAvx2 then
+  src = let
+      version = lib.replaceString "." "_" finalAttrs.version;
+    in if enableAvx2 then
       requireFile {
-          name = "orca_6_1_1_linux_x86-64_shared_openmpi418_avx2.tar.xz";
-          sha256 = "sha256-Xq9nb5cRo4g11gkmQyGjAma0h7ZUd1R4At7e6YK8gtU=";
+          name = "orca_${version}_linux_x86-64_shared_openmpi418_avx2.tar.xz";
+          sha256 = "sha256-6bDTewhmKzehhbbzo3Rng5dOrr9IC9v8nqXBSMGB65Q=";
           url = "https://orcaforum.kofo.mpg.de/app.php/portal";
       } else
       requireFile {
-        name = "orca_6_1_1_linux_x86-64_shared_openmpi418.tar.xz";
-        sha256 = "sha256-oLwdbSw8AGIDZ7vF2/KzpwGKvJLR/2XwbOxG91NQub4=";
+        name = "orca_${version}_linux_x86-64_shared_openmpi418.tar.xz";
+        sha256 = "sha256-s3N8mupmSv9B8LsTzp9fV8jZyASuAhZ/3gKJujWaSJA=";
         url = "https://orcaforum.kofo.mpg.de/app.php/portal";
       };
 
@@ -39,7 +40,7 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/bin $out/lib $out/share/doc/orca
+    mkdir -p $out/bin $out/lib
 
     cp autoci_* $out/bin
     cp openCOSMORS $out/bin
@@ -50,8 +51,6 @@ stdenv.mkDerivation {
 
     cp -r lib/* $out/lib/.
 
-    cp *.pdf $out/share/doc/orca
-
     wrapProgram $out/bin/orca --prefix PATH : '${lib.getBin openmpi}/bin:${lib.getBin openssh}/bin'
 
     # ORCA >= 6.0.1 comes with its own xTB binary.
@@ -59,6 +58,9 @@ stdenv.mkDerivation {
     rm $out/bin/otool_xtb
     ln -s ${lib.getBin xtb}/bin/xtb $out/bin/otool_xtb
     ${lib.optionalString withCustomOtoolExternal "ln -s ${customOtoolExternal} $out/bin/otool_external"}
+
+    # FIXME: remove ML DFT to avoid pulling in pyTorch as a dependency
+    rm $out/bin/otool_skala
 
     runHook postInstall
   '';
@@ -101,4 +103,4 @@ stdenv.mkDerivation {
     maintainers = [ maintainers.markuskowa maintainers.sheepforce ];
     platforms = [ "x86_64-linux" ];
   };
-}
+})
