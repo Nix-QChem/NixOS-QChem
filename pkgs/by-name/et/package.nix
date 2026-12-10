@@ -25,13 +25,13 @@ let
 in
 stdenv.mkDerivation (final: {
   pname = "et";
-  version = "2.6.1";
+  version = "2.6.2";
 
   src = fetchFromGitLab {
     owner = "eT-program";
     repo = "eT";
     tag = "v${final.version}";
-    hash = "sha256-fAUvyqgcYz9AXAQVBoYc3Envm8X31jtEd4DdkHqM1g0=";
+    hash = "sha256-F0k5L9HRgsKYUCG/0f2f2kb6bgv0phQCidjkbANgphs=";
   };
 
   patches = [
