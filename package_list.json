@@ -233,9 +233,9 @@
   },
   {
     "attribute": "qchem.et",
-    "name": "et-2.6.1",
+    "name": "et-2.6.2",
     "pname": "et",
-    "version": "2.6.1",
+    "version": "2.6.2",
     "description": "Electronic structure program for coupled cluster",
     "homepage": "https://gitlab.com/eT-program/eT"
   },
@@ -856,10 +856,18 @@
     "homepage": "https://openmm.org/"
   },
   {
+    "attribute": "qchem.openmolcas",
+    "name": "openmolcas-26.10",
+    "pname": "openmolcas",
+    "version": "26.10",
+    "description": "Advanced quantum chemistry software package",
+    "homepage": "https://gitlab.com/Molcas/OpenMolcas"
+  },
+  {
     "attribute": "qchem.orca",
-    "name": "orca-6.1.1",
+    "name": "orca-7.0.0",
     "pname": "orca",
-    "version": "6.1.1",
+    "version": "7.0.0",
     "description": "Ab initio quantum chemistry program package",
     "homepage": "https://orcaforum.kofo.mpg.de/"
   },
