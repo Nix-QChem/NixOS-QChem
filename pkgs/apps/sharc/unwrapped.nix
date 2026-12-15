@@ -16,7 +16,7 @@
 }:
 
 let
-  version = "4.1";
+  version = "4.1.1";
   python = python3.withPackages (p: with p; [
     numpy
     openbabel-bindings
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "sharc-md";
     repo = "sharc4";
     rev = "v${version}";
-    hash = "sha256-xMMfTLHTOsI/6CYk+25Qa+V9ufOA5rU4we4pEcmR+tg=";
+    hash = "sha256-Qvgg9v+YjjLOewhayywe6F2svDi/hdi6ymBJhPLtMIA=";
   };
 
   outputs = [ "out" "doc" "tests" ];
