@@ -1,0 +1,261 @@
+diff --git a/bin/SHARC_AMS_ADF.py b/bin/SHARC_AMS_ADF.py
+index 3c00d495..3fec37a9 100755
+--- a/bin/SHARC_AMS_ADF.py
++++ b/bin/SHARC_AMS_ADF.py
+@@ -49,7 +49,7 @@ import datetime
+ # copy of arrays of arrays
+ from copy import deepcopy
+ # parallel calculations
+-from multiprocessing import Pool
++from multiprocessing import get_context
+ import time
+ # hostname
+ from socket import gethostname
+@@ -2139,7 +2139,7 @@ def runjobs(schedule, QMin):
+     for ijobset, jobset in enumerate(schedule):
+         if not jobset:
+             continue
+-        pool = Pool(processes=QMin['nslots_pool'][ijobset])
++        pool = get_context("fork").Pool(processes=QMin['nslots_pool'][ijobset])
+         for job in jobset:
+             QMin1 = jobset[job]
+             WORKDIR = os.path.join(QMin['scratchdir'], job)
+diff --git a/bin/SHARC_BAGEL.py b/bin/SHARC_BAGEL.py
+index 37c160c3..0feceae9 100755
+--- a/bin/SHARC_BAGEL.py
++++ b/bin/SHARC_BAGEL.py
+@@ -30,7 +30,7 @@ class SHARC_BAGEL(SHARC_OLD):
+ import traceback
+ from socket import gethostname
+ import time
+-from multiprocessing import Pool
++from multiprocessing import get_context
+ from copy import deepcopy
+ import datetime
+ import math
+@@ -2076,7 +2076,7 @@ def runjobs(schedule, QMin):
+     for ijobset, jobset in enumerate(schedule):
+         if not jobset:
+             continue
+-        pool = Pool(processes=QMin['nslots_pool'][ijobset])
++        pool = get_context("fork").Pool(processes=QMin['nslots_pool'][ijobset])
+         for job in jobset:
+             QMin1 = jobset[job]
+             WORKDIR = os.path.join(QMin['scratchdir'], job)
+diff --git a/bin/SHARC_MOLPRO.py b/bin/SHARC_MOLPRO.py
+index 7df308fa..ff25457f 100755
+--- a/bin/SHARC_MOLPRO.py
++++ b/bin/SHARC_MOLPRO.py
+@@ -52,7 +52,7 @@ from socket import gethostname
+ # combinatorics
+ import itertools
+ # parallel calculations
+-from multiprocessing import Pool
++from multiprocessing import get_context
+ import time
+ import traceback
+ from constants import au2a, rcm_to_Eh
+@@ -2499,7 +2499,7 @@ def runjobs(joblist, QMin):
+         if not jobset:
+             continue
+         errorcodes = {}
+-        pool = Pool(processes=QMin['ncpu'])
++        pool = get_context("fork").Pool(processes=QMin['ncpu'])
+         for job in jobset:
+             QMin1 = jobset[job]
+             WORKDIR = os.path.join(QMin['scratchdir'], job)
+diff --git a/bin/SHARC_PYSCF.py b/bin/SHARC_PYSCF.py
+index ad34ce5b..a86659e1 100755
+--- a/bin/SHARC_PYSCF.py
++++ b/bin/SHARC_PYSCF.py
+@@ -30,7 +30,7 @@ class SHARC_PYSCF(SHARC_OLD):
+     pass
+ 
+ 
+-from multiprocessing import Pool
++from multiprocessing import get_context
+ import os
+ import shutil
+ import sys
+@@ -1353,7 +1353,7 @@ def run_jobs(joblist, qmin):
+         if not jobset:
+             continue
+ 
+-        pool = Pool(processes=qmin["nslots_pool"][idx])
++        pool = get_context("fork").Pool(processes=qmin["nslots_pool"][idx])
+         for job in jobset:
+             qmin_1 = jobset[job]
+ 
+diff --git a/bin/molpro_input.py b/bin/molpro_input.py
+index 984ed25a..dfca5545 100755
+--- a/bin/molpro_input.py
++++ b/bin/molpro_input.py
+@@ -853,7 +853,7 @@ def set_runscript(INFOS):
+     try:
+         runf = open(runscript, 'w')
+     except IOError:
+-        print('Could not write %s' (runscript))
++        print('Could not write %s' % (runscript))
+         return
+ 
+     string = '''#!/bin/bash
+diff --git a/lib/SHARC_ABINITIO.py b/lib/SHARC_ABINITIO.py
+index f6d96a26..67068651 100644
+--- a/lib/SHARC_ABINITIO.py
++++ b/lib/SHARC_ABINITIO.py
+@@ -32,7 +32,7 @@ import subprocess as sp
+ import time
+ from abc import abstractmethod
+ from itertools import starmap
+-from multiprocessing import Pool, set_start_method
++from multiprocessing import get_context
+ from textwrap import dedent
+ from typing import Callable
+ 
+@@ -452,7 +452,7 @@ class SHARC_ABINITIO(SHARC_INTERFACE):
+             self.log.debug(f"Processing jobset number {job_idx} from schedule list")
+             if not jobset:
+                 continue
+-            with Pool(processes=self.QMin.control["nslots_pool"][job_idx]) as pool:
++            with get_context("fork").Pool(processes=self.QMin.control["nslots_pool"][job_idx]) as pool:
+                 for job, qmin in jobset.items():
+                     self.log.debug(f"Adding job: {job}")
+                     workdir = os.path.join(self.QMin.resources["scratchdir"], job)
+@@ -1176,8 +1176,7 @@ class SHARC_ABINITIO(SHARC_INTERFACE):
+         queued = set()
+         get_transpose = []
+         self.log.debug(f"starting pool with {self.QMin.resources['ncpu']} workers")
+-        set_start_method("fork", force=True)
+-        with Pool(processes=self.QMin.resources["ncpu"]) as pool:
++        with get_context("fork").Pool(processes=self.QMin.resources["ncpu"]) as pool:
+             # for dens in self.QMin.requests["multipolar_fit"]:
+             for dens in self.multipolar_fit_list:
+                 s1, s2 = dens
+diff --git a/lib/SHARC_HYBRID.py b/lib/SHARC_HYBRID.py
+index dd79ef78..f3d75be3 100644
+--- a/lib/SHARC_HYBRID.py
++++ b/lib/SHARC_HYBRID.py
+@@ -30,7 +30,7 @@ import os
+ import sys
+ import traceback
+ from importlib import import_module
+-from multiprocessing import Manager, Process
++from multiprocessing import get_context
+ from time import sleep
+ 
+ import numpy as np
+@@ -102,7 +102,8 @@ class SHARC_HYBRID(SHARC_INTERFACE):
+         exit_on_failure:    Kill all currently running jobs if one job in queue raises exception
+         indent:             String to be prepended to all info prints coming from run_children
+         """
+-        manager = Manager()
++        mp_context = get_context("fork")
++        manager = mp_context.Manager()
+         n_used_cpu = manager.Value("i", 0)
+         qmins = manager.dict()
+         qmouts = manager.dict()
+@@ -153,7 +154,7 @@ class SHARC_HYBRID(SHARC_INTERFACE):
+                 if exit_on_failure:
+                     SHARC_HYBRID._exit_on_failure(logger, processes)
+                 if ncpu - n_used_cpu.value >= child.QMin.resources["ncpu"]:
+-                    processes.append(Process(target=run_a_child, args=(label, n_used_cpu, qmins, qmouts)))
++                    processes.append(mp_context.Process(target=run_a_child, args=(label, n_used_cpu, qmins, qmouts)))
+                     n_used_cpu.value += child.QMin.resources["ncpu"]
+                     processes[-1].start()
+                     break
+diff --git a/lib/struc_linalg.py b/lib/struc_linalg.py
+index 37f8efa7..72af1a13 100644
+--- a/lib/struc_linalg.py
++++ b/lib/struc_linalg.py
+@@ -427,7 +427,7 @@ class mol_calc:
+         tm = file_handler.table_maker([5] + (len(struc_list) - 1) * [digits + 4])
+         tm.write_line([''] + [struc.name for struc in struc_list[1:]])
+         for i, struc1 in enumerate(struc_list[:-1]):
+-            tm.write_line([struc1.name] + [''] * i + [locale.format("%.*f", (digits, self.distance(struc1, struc2, mass_wt_pw=mass_wt_pw))) for struc2 in struc_list[i + 1:]])
++            tm.write_line([struc1.name] + [''] * i + [locale.format_string("%.*f", (digits, self.distance(struc1, struc2, mass_wt_pw=mass_wt_pw))) for struc2 in struc_list[i + 1:]])
+         return tm.return_table()
+ 
+ 
+diff --git a/wfoverlap/scripts/ADF_AO_overl.py b/wfoverlap/scripts/ADF_AO_overl.py
+index 27325830..78369485 100755
+--- a/wfoverlap/scripts/ADF_AO_overl.py
++++ b/wfoverlap/scripts/ADF_AO_overl.py
+@@ -29,7 +29,6 @@ import os
+ import re
+ import string
+ import math
+-import imp
+ import numpy as np
+ sys.path.append('/usr/license/adf/adf2016.101/scripting')
+ import kf
+diff --git a/wfoverlap/scripts/ADF_AO_overl_forTHEO.py b/wfoverlap/scripts/ADF_AO_overl_forTHEO.py
+index 1f12589b..e6aefb2c 100755
+--- a/wfoverlap/scripts/ADF_AO_overl_forTHEO.py
++++ b/wfoverlap/scripts/ADF_AO_overl_forTHEO.py
+@@ -28,7 +28,6 @@ import os
+ import re
+ import string
+ import math
+-import imp
+ import numpy as np
+ sys.path.append('/usr/license/adf/adf2016.101/scripting')
+ import kf
+diff --git a/wfoverlap/scripts/ADF_AO_overl_mixed.py b/wfoverlap/scripts/ADF_AO_overl_mixed.py
+index 3648de73..52d85e5d 100755
+--- a/wfoverlap/scripts/ADF_AO_overl_mixed.py
++++ b/wfoverlap/scripts/ADF_AO_overl_mixed.py
+@@ -29,7 +29,6 @@ import os
+ import re
+ import string
+ import math
+-import imp
+ from numpy import *
+ sys.path.append('/usr/license/adf/adf2016.101/scripting')
+ from kf import *
+diff --git a/wfoverlap/scripts/cioverlap.py b/wfoverlap/scripts/cioverlap.py
+index 117393a0..6d38e0fb 100755
+--- a/wfoverlap/scripts/cioverlap.py
++++ b/wfoverlap/scripts/cioverlap.py
+@@ -204,7 +204,7 @@ class dets:
+ 
+ if __name__ == '__main__':
+     import sys, time
+-    (tc, tt) = (time.clock(), time.time())
++    (tc, tt) = (time.process_time(), time.time())
+     fdets_a = sys.argv[1]
+     fdets_b = sys.argv[2]
+     
+@@ -222,7 +222,7 @@ if __name__ == '__main__':
+     
+     db = dets()
+     db.read_detfile(fdets_b)
+-    print("CPU time: % .1f s, walltime: %.1f s (reading files)"%(time.clock() - tc, time.time() - tt))
++    print("CPU time: % .1f s, walltime: %.1f s (reading files)"%(time.process_time() - tc, time.time() - tt))
+     
+     cio.overlap(da, db)
+-    print("CPU time: % .1f s, walltime: %.1f s"%(time.clock() - tc, time.time() - tt))
++    print("CPU time: % .1f s, walltime: %.1f s"%(time.process_time() - tc, time.time() - tt))
+diff --git a/wfoverlap/scripts/seward_double-mol.py b/wfoverlap/scripts/seward_double-mol.py
+index 51c4461c..06bb277e 100755
+--- a/wfoverlap/scripts/seward_double-mol.py
++++ b/wfoverlap/scripts/seward_double-mol.py
+@@ -96,7 +96,7 @@ MULTipoles
+       molcasin.write(line)
+     if isatom(line):
+       parts=line.split()
+-      parts[0] = re.sub("\d+", "", parts[0])+str(atom)
++      parts[0] = re.sub(r"\d+", "", parts[0])+str(atom)
+       atom+=1
+       line=' '.join(parts)
+       molcasin.write(line+'\n')
+@@ -115,8 +115,8 @@ MULTipoles
+       molcasin.write(line)
+     if isatom(line):
+       parts=line.split()
+-      parts[0] = re.sub("\d+", "", parts[0])
+-      oldatom=re.sub("\d+", "", data[ln].split()[0])
++      parts[0] = re.sub(r"\d+", "", parts[0])
++      oldatom=re.sub(r"\d+", "", data[ln].split()[0])
+       if parts[0]!=oldatom:
+         print(' WARNING: Different atoms in line %i!' % (ln+1))
+         #sys.exit(2)
