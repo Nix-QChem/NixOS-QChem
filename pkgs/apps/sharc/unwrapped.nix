@@ -122,6 +122,14 @@ stdenv.mkDerivation (finalAttrs: {
     make install ${builtins.toString finalAttrs.makeFlags}
     cd ..
 
+    # sharcvars point to the build directory, redirect them to $out
+    for f in $out/bin/sharcvars.sh $out/bin/sharcvars.csh; do
+      substituteInPlace $f \
+        --replace-fail "$PWD/bin" "$out/bin" \
+        --replace-fail "$PWD/lib" "$out/${python3.sitePackages}" \
+        ${lib.optionalString enablePysharc ''--replace-fail "$PWD/pysharc" "$out/${python3.sitePackages}"''}
+    done
+
     cp -u bin/* $out/bin
     cp wfoverlap/scripts/* $out/bin
     cp ${wfoverlap}/bin/wfoverlap.x $out/bin/wfoverlap_ascii.x
@@ -129,6 +137,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir -p $out/${python3.sitePackages}
     cp -r lib/* $out/${python3.sitePackages}/.
+  '' + lib.optionalString enablePysharc ''
+    # pysharc extension module (sharc.sharc), needed by driver.py
+    cp -r pysharc/sharc $out/${python3.sitePackages}/
+  '' + ''
 
     mkdir -p $doc/share/sharc/tests
     cp doc/* $doc/share/sharc
@@ -138,18 +150,21 @@ stdenv.mkDerivation (finalAttrs: {
 
     chmod +x $out/bin/*
 
-
-    runHook preInstall
+    runHook postInstall
   '';
 
   postFixup = ''
-    for i in $(find $out/share -name run.sh); do
+    for i in $(find $tests/share -name run.sh); do
       # shebang is broken (missing !)
       echo "fixing $i"
       sed -i '1s:.*:#!${stdenv.shell}:' $i
       sed -i "s:\$SHARC:$out/bin:" $i
       sed -i 's/cd \$COPY_DIR/cd $COPY_DIR\;chmod -R +w \*/' $i
     done
+  '' + lib.optionalString enablePysharc ''
+    # let the pysharc extension find libsharc.so/libsharcnc.so
+    patchelf --add-rpath $out/${python3.sitePackages} \
+      $out/${python3.sitePackages}/sharc/sharc.*.so
   '';
 
   meta = with lib; {
