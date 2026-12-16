@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ blas lapack fftw python ]
     ++ lib.optionals enablePysharc ([ libjpeg hdf5 libjpeg netcdf ] ++ hdf4.all);
 
+  patches = [ ./python-3.14.patch ];
 
   postPatch = ''
     # SHARC make file (dynamics fixes)
