@@ -94,7 +94,7 @@ let
         ambertools = super.python3.pkgs.toPythonApplication self.python3.pkgs.ambertools;
 
         autodock-vina = callPackage ./pkgs/apps/autodock-vina {
-          boost = final.boost182;
+          boost = final.boost183;
         };
 
         autoint = super.python3.pkgs.toPythonApplication self.python3.pkgs.pyphspu;
