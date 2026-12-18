@@ -252,9 +252,8 @@ let
 
         theodore = super.python3.pkgs.toPythonApplication self.python3.pkgs.theodore;
 
-        turbomole78 = callPackage ./pkgs/by-name/turbomole/package.nix { version = "7.8.1"; };
-
-        turbomole81 = callPackage ./pkgs/by-name/turbomole/package.nix { version = "8.1"; };
+        turbomole78 = with self; nullable turbomole (turbomole.override { version = "7.8.1"; });
+        turbomole81 = with self; nullable turbomole (turbomole.override { version = "8.1"; });
 
         veloxchem = super.python3.pkgs.toPythonApplication self.python3.pkgs.veloxchem;
 
