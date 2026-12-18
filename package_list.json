@@ -1192,6 +1192,14 @@
     "homepage": "https://www.turbomole.org/"
   },
   {
+    "attribute": "qchem.turbomole81",
+    "name": "turbomole-8.1",
+    "pname": "turbomole",
+    "version": "8.1",
+    "description": "General purpose quantum chemistry program. Tools, not Toys!",
+    "homepage": "https://www.turbomole.org/"
+  },
+  {
     "attribute": "qchem.ucc",
     "name": "ucc-1.9.0",
     "pname": "ucc",
