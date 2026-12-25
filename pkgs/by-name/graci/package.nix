@@ -105,7 +105,7 @@ python3.pkgs.buildPythonApplication (
       from setuptools import setup
       setup(
         name='${common.pname}',
-        version='1.0',
+        version='${common.version}',
         packages=[
           'graci/core',
           'graci/interaction',
