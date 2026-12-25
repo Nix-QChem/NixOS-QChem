@@ -14,6 +14,7 @@
   pyyaml,
   python-dateutil,
   pillow,
+  six,
 } :
 
 buildPythonPackage rec {
@@ -27,7 +28,12 @@ buildPythonPackage rec {
     hash = "sha256-QBx6TH71o/tX/k1br1yA4zAQQQOPz6eR8R5Ilm5oe7U=";
   };
 
-  patches = [ ./relax-versions.patch ];
+  patches = [
+    ./relax-versions.patch
+
+    # Python >= 3.14 does not allow nested argument groups
+    ./argparse-nested-groups.patch
+  ];
 
   pyproject = true;
   build-system = [ setuptools ];
@@ -44,7 +50,18 @@ buildPythonPackage rec {
     pyyaml
     python-dateutil
     pillow
+    six
   ];
+
+  # Upstream tests are not run, make sure that at least the CLI starts
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    $out/bin/scine_autocas --help > /dev/null
+    $out/bin/scine_autocas_consistent_active_space --help > /dev/null
+
+    runHook postInstallCheck
+  '';
 
   meta = {
     description = "Automate active-orbital-space selection step in MCSCF calculations";
