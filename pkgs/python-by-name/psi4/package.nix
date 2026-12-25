@@ -262,6 +262,10 @@ buildPythonPackage rec {
   ];
 
   format = "other";
+
+  # Psi4 is installed by plain CMake, which does not generate a dist-info
+  dontCheckPythonMetadata = true;
+
   enableParallelBuilding = true;
 
   configurePhase = ''
