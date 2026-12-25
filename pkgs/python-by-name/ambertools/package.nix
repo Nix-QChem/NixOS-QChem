@@ -177,7 +177,7 @@ buildPythonPackage rec {
         if [[ -f $PROG ]]; then
           wrapProgram $PROG \
             --set-default AMBERHOME $out \
-            --set-default QUICK_BASIS=$out/AmberTools/src/quick/basis
+            --set-default QUICK_BASIS $out/AmberTools/src/quick/basis
         fi
       done
 
