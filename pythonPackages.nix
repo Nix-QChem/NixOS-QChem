@@ -42,7 +42,7 @@ let
       inherit (finalPkgs.pkgs) mctc-lib multicharge dftd4 mstore newScope;
     };
 
-    psi4 = callPackage ./pkgs/python-by-name/psi4/package.nix { inherit (finalPkgs) libxc; };
+    psi4 = callPackage ./pkgs/python-by-name/psi4/package.nix { inherit (finalPkgs) libxc_6; };
 
     pychemps2 = callPackage ./pkgs/apps/chemps2/PyChemMPS2.nix { };
 

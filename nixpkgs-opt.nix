@@ -48,7 +48,7 @@ let
       libvori = recallPackage final.libvori {};
       libvdwxc = recallPackage final.libvdwxc {};
       libxc = recallPackage final.libxc {};
-      libxc_7 = recallPackage final.libxc_7 {};
+      libxc_6 = recallPackage final.libxc_6 {};
       mctc-lib = recallPackage final.mctc-lib {};
       mpb = recallPackage final.mpb {};
       meep = final.python3.pkgs.toPythonApplication (recallPackage final.python3.pkgs.meep {});

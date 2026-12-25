@@ -94,6 +94,10 @@ buildPythonPackage rec {
 
   format = "other";
 
+  # AmberTools is a collection of programs and python modules (pytraj, parmed, ...).
+  # There is no python distribution (dist-info) named "AmberTools" to check against.
+  dontCheckPythonMetadata = true;
+
   cmakeFlags = [
     "-DCOMPILER=AUTO"
     "-DDOWNLOAD_MINICONDA=OFF"
@@ -173,7 +177,7 @@ buildPythonPackage rec {
         if [[ -f $PROG ]]; then
           wrapProgram $PROG \
             --set-default AMBERHOME $out \
-            --set-default QUICK_BASIS=$out/AmberTools/src/quick/basis
+            --set-default QUICK_BASIS $out/AmberTools/src/quick/basis
         fi
       done
 

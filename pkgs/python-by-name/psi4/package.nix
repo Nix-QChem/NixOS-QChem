@@ -21,7 +21,7 @@
 , blas
 , lapack
 , gau2grid
-, libxc
+, libxc_6
 , dkh
 , simple-dftd3
 , dftd4
@@ -163,7 +163,7 @@ buildPythonPackage rec {
   buildInputs = [
     boost
     gau2grid
-    libxc
+    libxc_6
     blas
     lapack
     dkh_
@@ -237,7 +237,7 @@ buildPythonPackage rec {
     "-DMAX_AM_ERI=7"
     # libxc
     "-DCMAKE_INSIST_FIND_PACKAGE_Libxc=ON"
-    "-DLibxc_DIR=${libxc}/share/cmake/Libxc"
+    "-DLibxc_DIR=${libxc_6}/share/cmake/Libxc"
     # pcmsolver
     "-DCMAKE_INSIST_FIND_PACKAGE_PCMSolver=ON"
     "-DENABLE_PCMSolver=ON"
@@ -258,10 +258,14 @@ buildPythonPackage rec {
     # ADCC
     "-DENABLE_adcc=ON"
     # Prefix path for all external packages
-    "-DCMAKE_PREFIX_PATH=\"${gau2grid};${libxc};${qcelemental};${pcmsolver_};${dkh_};${chemps2_};${libecpint};${cppe};${adcc_}\""
+    "-DCMAKE_PREFIX_PATH=\"${gau2grid};${libxc_6};${qcelemental};${pcmsolver_};${dkh_};${chemps2_};${libecpint};${cppe};${adcc_}\""
   ];
 
   format = "other";
+
+  # Psi4 is installed by plain CMake, which does not generate a dist-info
+  dontCheckPythonMetadata = true;
+
   enableParallelBuilding = true;
 
   configurePhase = ''

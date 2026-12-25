@@ -1,0 +1,13 @@
+--- a/scine_autocas/io/cli.py
++++ b/scine_autocas/io/cli.py
+@@ -178,8 +178,8 @@
+         "--dir",
+         help="autocas project dir to analyze.",
+     )
+-    __add_molecule_argument(analyze_group)
+-    __add_yaml_argument(analyze_group)
++    __add_molecule_argument(analyze_parser)
++    __add_yaml_argument(analyze_parser)
+ 
+ 
+ def __add_molecule_argument(parser: _ArgumentGroup):

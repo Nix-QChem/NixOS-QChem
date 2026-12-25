@@ -23,6 +23,9 @@ buildPythonPackage rec {
 
   format = "other";
 
+  # Only the C library is installed, there is no python module or dist-info
+  dontCheckPythonMetadata = true;
+
   cmakeFlags = [
     "-DMAX_AM=${toString maxAm}"
   ];
