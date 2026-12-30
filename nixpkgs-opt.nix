@@ -107,7 +107,7 @@ let
 
       libxsmm = (recallPackage final.libxsmm {}).overrideAttrs ( x: {
         makeFlags = x.makeFlags or [] ++ [ "OPT=3" ]
-          ++ lib.optional hp.avx2Support ["AVX=2" ];
+          ++ lib.optional hp.avx2Support "AVX=2";
       });
 
       ucx = recallPackage final.ucx {};

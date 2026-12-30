@@ -433,17 +433,17 @@
   },
   {
     "attribute": "qchem.hdf5",
-    "name": "hdf5-cpp-1.14.6",
+    "name": "hdf5-cpp-2.3.0",
     "pname": "hdf5-cpp",
-    "version": "1.14.6",
+    "version": "2.3.0",
     "description": "Data model, library, and file format for storing and managing data",
     "homepage": "https://www.hdfgroup.org/HDF5/"
   },
   {
     "attribute": "qchem.hdf5-full",
-    "name": "hdf5-cpp-fortran-1.14.6",
+    "name": "hdf5-cpp-fortran-2.3.0",
     "pname": "hdf5-cpp-fortran",
-    "version": "1.14.6",
+    "version": "2.3.0",
     "description": "Data model, library, and file format for storing and managing data",
     "homepage": "https://www.hdfgroup.org/HDF5/"
   },
@@ -529,9 +529,9 @@
   },
   {
     "attribute": "qchem.libint",
-    "name": "libint-2.11.2",
+    "name": "libint-2.14.1",
     "pname": "libint",
-    "version": "2.11.2",
+    "version": "2.14.1",
     "description": "Library for the evaluation of molecular integrals of many-body operators over Gaussian functions",
     "homepage": "https://github.com/evaleev/libint"
   },
@@ -577,17 +577,17 @@
   },
   {
     "attribute": "qchem.libxc",
-    "name": "libxc-6.2.2",
+    "name": "libxc-7.2.2",
     "pname": "libxc",
-    "version": "6.2.2",
+    "version": "7.2.2",
     "description": "Library of exchange-correlation functionals for density-functional theory",
     "homepage": "https://libxc.gitlab.io"
   },
   {
-    "attribute": "qchem.libxc_7",
-    "name": "libxc-7.1.2",
+    "attribute": "qchem.libxc_6",
+    "name": "libxc-6.2.2",
     "pname": "libxc",
-    "version": "7.1.2",
+    "version": "6.2.2",
     "description": "Library of exchange-correlation functionals for density-functional theory",
     "homepage": "https://libxc.gitlab.io"
   },
@@ -721,9 +721,9 @@
   },
   {
     "attribute": "qchem.mpb",
-    "name": "mpb-1.12.0",
+    "name": "mpb-1.12.1",
     "pname": "mpb",
-    "version": "1.12.0",
+    "version": "1.12.1",
     "description": "MIT Photonic-Bands: computation of photonic band structures in periodic media",
     "homepage": "https://mpb.readthedocs.io/en/latest/"
   },
@@ -854,6 +854,14 @@
     "version": "8.6.1",
     "description": "Toolkit for molecular simulation using high performance GPU code",
     "homepage": "https://openmm.org/"
+  },
+  {
+    "attribute": "qchem.openmolcas",
+    "name": "openmolcas-26.10",
+    "pname": "openmolcas",
+    "version": "26.10",
+    "description": "Advanced quantum chemistry software package",
+    "homepage": "https://gitlab.com/Molcas/OpenMolcas"
   },
   {
     "attribute": "qchem.orca",
