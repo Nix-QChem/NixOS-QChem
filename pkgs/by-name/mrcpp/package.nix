@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
     eigen
   ];
 
-  propagatedBuildInputs = lib.optional enableMpi [ mpi ];
+  propagatedBuildInputs = lib.optional enableMpi mpi;
 
   cmakeFlags = [
     "-DENABLE_OPENMP=ON"

@@ -42,8 +42,8 @@ in stdenv.mkDerivation rec {
     ++ lib.optional enableMpi mpi
     ++ lib.optional enableScalapack scalapack;
 
-  propagatedBuildInputs = lib.optional enableMpi [ mpi ];
-  propagatedUserEnvPkgs = lib.optional enableMpi [ mpi ];
+  propagatedBuildInputs = lib.optional enableMpi mpi;
+  propagatedUserEnvPkgs = lib.optional enableMpi mpi;
 
   #
   # Furthermore, if relativistic calculations fail without MKL,
